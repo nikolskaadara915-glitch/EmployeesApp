@@ -57,7 +57,7 @@ namespace EmployeesApp.Services
                 throw new ArgumentOutOfRangeException(nameof(years));
 
             if (years >= 10) return 30; // от 10 лет - 30%
-            if (years > 5) return 15;   // ДЕФЕКТ: должно быть >= 5
+            if (years >= 5) return 15;   // ДЕФЕКТ: должно быть >= 5
             return 0;
         }
     }
