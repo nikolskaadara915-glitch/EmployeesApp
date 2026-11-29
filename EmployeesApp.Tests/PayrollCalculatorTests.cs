@@ -97,5 +97,15 @@ namespace EmployeesApp.Tests
             Assert.ThrowsException<ArgumentOutOfRangeException>(
                 () => PayrollCalculator.CalculateBonus(10000m, -1));
         }
+
+        [DataTestMethod]
+        [DataRow(10, 30)]
+        [DataRow(6, 15)]
+        [DataRow(5, 15)] // Граничное значение
+        [DataRow(4, 0)]
+        public void GetSeniorityBonusPercent_VariousYears_ReturnsExpected(int years, int expected)
+        {
+            Assert.AreEqual(expected, PayrollCalculator.GetSeniorityBonusPercent(years));
+        }
     }
 }

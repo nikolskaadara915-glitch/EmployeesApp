@@ -50,5 +50,15 @@ namespace EmployeesApp.Services
 
             return Math.Round(salary * percent, 2);
         }
+
+        public static int GetSeniorityBonusPercent(int years)
+        {
+            if (years < 0)
+                throw new ArgumentOutOfRangeException(nameof(years));
+
+            if (years >= 10) return 30; // от 10 лет - 30%
+            if (years > 5) return 15;   // ДЕФЕКТ: должно быть >= 5
+            return 0;
+        }
     }
 }
